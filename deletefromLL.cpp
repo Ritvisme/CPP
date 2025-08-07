@@ -1,5 +1,6 @@
 //delete from a linked list
 #include <iostream>
+#include <vector>
 using namespace std;
 
 // Define the Node structure
@@ -23,6 +24,49 @@ Node* convertarrayToLinkedList(vector<int> &arr)
     }
     return head;
 }
+
+Node* removek(Node*head,int k)
+{
+    if(head==NULL) return head;
+    if(k==1) 
+    {
+        Node*temp=head;
+        head=head->next;
+        delete temp;
+        return head;
+
+    }
+    Node*temp=head;
+    Node* prev=NULL;
+int count=0;
+while(temp!=NULL && count<k)
+{
+    count++;
+if(count==k)
+{
+    prev->next=prev->next->next;
+    free(temp);
+    break;
+}
+prev=temp;
+temp=temp->next;
+
+
+
+
+
+}
+return head;
+
+
+
+}
+
+
+
+
+
+
 
 void print(Node *head)
 {
@@ -69,7 +113,7 @@ Node* head = convertarrayToLinkedList(arr);
     cout<<"Linked List: ";
     print(head);
 
-    head = removetail(head);
+    head = removek(head,2);
     cout<<"After removing head: ";
     print(head);
 
